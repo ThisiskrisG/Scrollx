@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrollX IDE – Code together. Christmas blue.</title>
+<meta name="description" content="ScrollX is an IDE built for live collaboration. Download the Windows installer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06101F;
+    --bg-2: #0B1F3F;
+    --surface: #0C2142;
+    --line: #1F3D6B;
+    --text: #EAF4FF;
+    --muted: #A9C0DE;
+    --accent: #2CC4F4;
+    --accent-ink: #04121F;
+    --ice: #7FD8F5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 700px at 80% -10%, #12356F 0%, transparent 60%), linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 70%);
+    background-color: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:hover { color: #7FDCF8; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .snow svg { position: absolute; opacity: .35; }
+
+  header { position: relative; z-index: 2; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: -.2px; color: var(--text); text-decoration: none; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: rgba(44,196,244,.12); border: 1px solid var(--accent); display: grid; place-items: center; }
+  .nav a.link { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 24px; }
+  .nav a.link:hover { color: var(--text); }
+
+  .hero { position: relative; overflow: hidden; padding: 56px 0 96px; }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 13px; letter-spacing: 1.6px; color: var(--muted); text-transform: uppercase; margin-bottom: 18px; }
+  h1 { margin: 0 0 20px; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 700; }
+  h1 .blue { color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { background: #5AD4F8; color: var(--accent-ink); }
+  .btn.ghost { border: 1px solid #2B4A7A; color: var(--text); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--text); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+  /* IDE mock */
+  .ide { border-radius: 14px; border: 1px solid var(--line); background: rgba(6,16,31,.85); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(44,196,244,.08); overflow: hidden; }
+  .ide-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #16305A; font-size: 13px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #2B4A7A; border-radius: 999px; padding: 4px 12px; color: var(--text); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .ide-body { display: grid; grid-template-columns: 1fr 190px; }
+  pre { margin: 0; padding: 18px 20px; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.75; overflow: hidden; color: #D6E6FA; }
+  .k { color: #C792EA; } .s { color: #A5E075; } .f { color: #7FD8F5; } .c { color: #6F8AB0; }
+  .cursor { background: rgba(44,196,244,.35); border-left: 2px solid var(--accent); }
+  .side { border-left: 1px solid #16305A; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+  .side h2 { margin: 0; font-size: 13px; font-weight: 600; }
+  .who { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; background: var(--surface); }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent-ink); }
+
+  section { padding: 80px 0; }
+  .section-title { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.8px; margin: 0 0 12px; line-height: 1.15; }
+  .section-sub { color: var(--muted); margin: 0 0 44px; max-width: 560px; font-size: 17px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: linear-gradient(180deg, rgba(12,33,66,.9), rgba(8,22,45,.9)); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .card h3 { margin: 16px 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(44,196,244,.12); border: 1px solid var(--accent); display: grid; place-items: center; }
+
+  .install { background: rgba(6,16,31,.6); border-top: 1px solid #16305A; border-bottom: 1px solid #16305A; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: step; position: relative; padding: 24px 24px 24px 24px; border: 1px solid var(--line); border-radius: 14px; background: rgba(12,33,66,.55); }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 14px; }
+  .steps strong { display: block; margin-bottom: 6px; font-size: 17px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .note { margin-top: 28px; padding: 18px 22px; border-left: 3px solid var(--accent); background: rgba(44,196,244,.07); border-radius: 0 10px 10px 0; color: #C9DBF2; font-size: 15px; }
+
+  .dl { text-align: center; }
+  .dl .cta { justify-content: center; }
+  .reqs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid #16305A; padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .grid3, .steps { grid-template-columns: 1fr; }
+    .ide-body { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .nav a.link { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="ScrollX home">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2CC4F4" stroke-width="3.2" stroke-linecap="round"><path d="M5 4 L19 20"/><path d="M19 4 L5 20"/></svg>
+      </span>
+      ScrollX
+    </a>
+    <nav aria-label="Main">
+      <a class="link" href="#features">Features</a>
+      <a class="link" href="#install">Install</a>
+      <a class="link" href="https://github.com/ThisiskrisG/Scrollx">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="snow" aria-hidden="true">
+      <svg width="150" height="150" viewBox="-32 -32 64 64" style="left:-30px; top:80px" fill="none" stroke="#7FD8F5" stroke-width="1.2" stroke-linecap="round"><line x1="0" y1="-28" x2="0" y2="28"/><line x1="-24" y1="-14" x2="24" y2="14"/><line x1="-24" y1="14" x2="24" y2="-14"/></svg>
+      <svg width="70" height="70" viewBox="-32 -32 64 64" style="left:46%; top:30px" fill="none" stroke="#7FD8F5" stroke-width="1.6" stroke-linecap="round"><line x1="0" y1="-28" x2="0" y2="28"/><line x1="-24" y1="-14" x2="24" y2="14"/><line x1="-24" y1="14" x2="24" y2="-14"/></svg>
+      <svg width="46" height="46" viewBox="-32 -32 64 64" style="right:6%; bottom:60px" fill="none" stroke="#BDEBFB" stroke-width="2" stroke-linecap="round"><line x1="0" y1="-28" x2="0" y2="28"/><line x1="-24" y1="-14" x2="24" y2="14"/><line x1="-24" y1="14" x2="24" y2="-14"/></svg>
+    </div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">ScrollX IDE · Live collaboration</span>
+        <h1>Code together.<br>Christmas <span class="blue">blue.</span></h1>
+        <p class="lead">ScrollX is an IDE built so you and your team can write code in the same file, at the same time.</p>
+        <div class="cta">
+          <a class="btn primary" id="download" href="https://github.com/ThisiskrisG/Scrollx/releases/latest/download/ScrollX-Setup.exe">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn ghost" href="#install">How to install</a>
+        </div>
+        <p class="meta">Version 0.1.0 · Windows 10/11, 64-bit · Free</p>
+      </div>
+
+      <div class="ide" role="img" aria-label="Illustration of the ScrollX editor with a live collaboration panel">
+        <div class="ide-bar">
+          <span>App.tsx — ScrollX</span>
+          <span class="pill"><span class="dot"></span> Live Session</span>
+        </div>
+        <div class="ide-body">
+<pre><span class="k">import</span> { useState } <span class="k">from</span> <span class="s">'react'</span>
+<span class="k">import</span> { CollaboratorCursor } <span class="k">from</span> <span class="s">'scrollx/collab'</span>
+
+<span class="k">function</span> <span class="f">App</span>() {
+  <span class="k">const</span> [messages, setMessages] = <span class="f">useState</span>([])
+
+  <span class="f">useEffect</span>(() =&gt; {
+    <span class="k">const</span> off = scrollx.<span class="f">on</span>(<span class="s">'message'</span>,
+      (data) =&gt; <span class="f">setMessages</span>(<span class="cursor">prev</span> =&gt; [...prev, data]))
+    <span class="k">return</span> () =&gt; <span class="f">off</span>()
+  }, [])
+  <span class="c">// Merry coding!</span>
+}</pre>
+          <div class="side">
+            <h2>Live Collaborators</h2>
+            <div class="who"><span class="avatar" style="background:#2CC4F4" aria-hidden="true">Y</span> You</div>
+            <div class="who"><span class="avatar" style="background:#7FD8F5" aria-hidden="true">A</span> Alex</div>
+            <div class="who" style="color:var(--muted)"><span class="dot"></span> 2 collaborators</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="section-title">Built for working side by side</h2>
+      <p class="section-sub">Everything you need to code with other people, without leaving the editor.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2CC4F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.2c3 .1 5 2.2 5 5.8"/></svg></div>
+          <h3>Live sessions</h3>
+          <p>Start a session and invite collaborators. Everyone edits the same project at the same time.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2CC4F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6 2-2 6z"/></svg></div>
+          <h3>See every cursor</h3>
+          <p>Collaborator cursors show up right in the code, so you always know who is working where.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2CC4F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
+          <h3>Talk it through</h3>
+          <p>Voice, video and screen sharing sit beside the editor for quick conversations while you code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2 class="section-title">Install in three steps</h2>
+      <p class="section-sub">No administrator password needed. ScrollX installs just for your user account.</p>
+      <ol class="steps">
+        <li><strong>Download</strong><span>Click the download button to get <code>ScrollX-Setup.exe</code>.</span></li>
+        <li><strong>Run the installer</strong><span>Open the file and follow the wizard: Next, Next, Install.</span></li>
+        <li><strong>Launch ScrollX</strong><span>Leave “Launch ScrollX” ticked on the last screen, or open it from the Start menu.</span></li>
+      </ol>
+      <p class="note"><strong>Seeing “Windows protected your PC”?</strong> ScrollX is new and the installer isn’t code-signed yet, so Windows SmartScreen may warn you. Click <em>More info</em>, then <em>Run anyway</em>.</p>
+    </div>
+  </section>
+
+  <section class="dl">
+    <div class="wrap">
+      <h2 class="section-title">Ready to code together?</h2>
+      <p class="section-sub" style="margin-left:auto; margin-right:auto">Grab the installer and start a live session in a couple of minutes.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ThisiskrisG/Scrollx/releases/latest/download/ScrollX-Setup.exe">Download ScrollX 0.1.0</a>
+        <a class="btn ghost" href="https://github.com/ThisiskrisG/Scrollx/releases">All releases</a>
+      </div>
+      <ul class="reqs">
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>Per-user install, no admin rights</li>
+        <li>Free</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ScrollForge · ScrollX 0.1.0</span>
+    <a href="https://github.com/ThisiskrisG/Scrollx">github.com/ThisiskrisG/Scrollx</a>
+  </div>
+</footer>
+
+</body>
+</html>
