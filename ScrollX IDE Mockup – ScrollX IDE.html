@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScrollX IDE — Live Collaboration</title>
+  <style>
+    :root{--navy:#06101f;--panel:#0a1a36;--panel2:#081530;--line:#1c3a68;--blue:#22b8ff;--text:#e8f1ff;--muted:#9db3d6}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#0f2a57,#040a18 75%);color:var(--text);font:13px Inter,system-ui,sans-serif}
+    button{font:inherit;color:inherit;cursor:pointer} button:hover{background:rgba(34,184,255,.14)}
+    .window{width:min(1400px,calc(100vw - 48px));height:calc(100vh - 56px);min-height:620px;margin:28px auto;border:1px solid #2a5a9a;border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 24px 60px #0008,0 0 48px rgba(34,184,255,.18)}
+    .topbar{height:52px;display:flex;align-items:center;gap:18px;padding:6px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}.mark{color:var(--blue);font-size:28px;transform:rotate(45deg)}
+    .menus{display:flex}.menus button,.iconbtn{border:0;background:transparent;padding:8px 10px;border-radius:8px;color:#c3d3ee}.spacer{flex:1}
+    .live{display:flex;align-items:center;gap:8px;border:1px solid #2a5a9a;background:rgba(34,184,255,.12);border-radius:999px;padding:7px 14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+    .main{height:calc(100% - 92px);display:grid;grid-template-columns:230px minmax(420px,1fr) 300px}.explorer,.collab{background:var(--panel)}
+    .explorer{border-right:1px solid var(--line);padding:16px 0}.heading{padding:0 16px 12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-size:11px;font-weight:700}.tree div{padding:6px 16px 6px 28px;color:#c3d3ee}.tree .selected{margin-left:8px;padding-left:42px;border-radius:6px;background:rgba(34,184,255,.18);color:#fff}
+    .editor{display:flex;flex-direction:column;min-width:0;background:var(--panel2)}.tabs{height:43px;display:flex;background:var(--panel);border-bottom:1px solid var(--line)}.tab{border:0;border-top:2px solid var(--blue);background:var(--panel2);padding:10px 16px}.breadcrumb{padding:7px 16px;border-bottom:1px solid #14305a;color:var(--muted)}
+    .code{flex:1;display:flex;overflow:auto;padding:12px 0;font:13px/22px "JetBrains Mono",ui-monospace,monospace}.lines{width:52px;text-align:right;padding-right:12px;color:#6f86ad;user-select:none}.source{white-space:pre;color:#e8f1ff}.kw{color:#c792ea}.fn{color:#7cc4ff}.str{color:#a5e3b0}.tag{color:#ff9d7a}.prop{color:#f2c46d}
+    .collab{border-left:1px solid var(--line);padding:18px 16px}.collab h2{margin:0 0 12px;font-size:16px}.preview{height:300px;margin:14px 0;border:1px solid #2a5a9a;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 80% 70%,#123a78,#07142e)}.avatar{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1d5fd1,#22b8ff);font-size:40px;font-weight:700;box-shadow:0 0 40px rgba(34,184,255,.45)}
+    .controls{display:flex;gap:10px}.control{width:46px;height:46px;border-radius:50%;border:1px solid #2a5a9a;background:rgba(34,184,255,.1)}
+    .status{height:40px;display:flex;align-items:center;gap:20px;padding:0 16px;background:var(--panel2);border-top:1px solid var(--line);color:#c3d3ee}.status .spacer{min-width:20px}
+    @media(max-width:900px){.window{width:calc(100vw - 20px);height:auto}.main{height:auto;grid-template-columns:1fr}.explorer,.collab{display:none}.editor{height:680px}.menus{display:none}}
+  </style>
+</head>
+<body>
+  <div class="window">
+    <header class="topbar">
+      <div class="brand"><span class="mark">×</span><span>ScrollX</span></div>
+      <nav class="menus"><button>File</button><button>Edit</button><button>Selection</button><button>View</button><button>Go</button><button>Run</button><button>Collaborate</button><button>Help</button></nav>
+      <div class="spacer"></div><div class="live"><span class="dot"></span>Live Session</div>
+    </header>
+    <main class="main">
+      <aside class="explorer"><div class="heading">Explorer</div><div class="heading">Project</div><div class="tree"><div>▼ src</div><div style="padding-left:42px">▼ components</div><div style="padding-left:42px">hooks</div><div style="padding-left:42px">utils</div><div class="selected">App.tsx</div><div style="padding-left:42px">index.tsx</div><div>styles</div><div>globals.css</div><div>tailwind.config.js</div><div>package.json</div><div>tsconfig.json</div></div></aside>
+      <section class="editor">
+        <div class="tabs"><button class="tab">App.tsx ×</button><button class="iconbtn">index.tsx ×</button></div><div class="breadcrumb">project › src › App.tsx</div>
+        <div class="code"><div class="lines">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18</div><div class="source"><span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { CollaboratorCursor } <span class="kw">from</span> <span class="str">'@scrollx/collab'</span>
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [messages, setMessages] = <span class="fn">useState</span>([])
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="kw">const</span> unsubscribe = scrollx.<span class="fn">on</span>(<span class="str">'message'</span>,
+      data =&gt; <span class="fn">setMessages</span>(prev =&gt; [...prev, data]))
+    <span class="kw">return</span> () =&gt; <span class="fn">unsubscribe</span>()
+  }, [])
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">div</span> <span class="prop">className</span>=<span class="str">"app"</span>&gt;
+      &lt;<span class="tag">header</span>&gt;Live Collaboration&lt;/<span class="tag">header</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  )
+}</div></div>
+      </section>
+      <aside class="collab"><h2><span class="dot"></span> Live Collaborators</h2><div style="color:var(--muted)">You are live</div><div class="preview"><div class="avatar">Y</div></div><div class="controls"><button class="control" aria-label="Mute microphone">◉</button><button class="control" aria-label="Turn camera off">▣</button><button class="control" aria-label="Share screen">⇧</button></div></aside>
+    </main>
+    <footer class="status"><span>⑂ main</span><span><span class="dot"></span> Live</span><span><span class="dot"></span> 2 Collaborators</span><div class="spacer"></div><span>TypeScript React</span><span>UTF-8</span></footer>
+  </div>
+</body>
+</html>
